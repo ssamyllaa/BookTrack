@@ -1,0 +1,124 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>BookTrack</title>
+
+
+   <!-- PWA -->
+   <link rel="manifest" href="manifest.json">
+   <meta name="theme-color" content="#6c5ce7">
+   <link rel="apple-touch-icon" href="icon.png">
+
+
+   <!-- CSS -->
+   <link rel="stylesheet" href="style.css">
+
+
+   <!-- Chart.js -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+   <!-- PDF.js -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+   <script>
+       pdfjsLib.GlobalWorkerOptions.workerSrc =
+       'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+   </script>
+</head>
+
+
+<body>
+
+
+<!-- SPLASH -->
+<div id="splash">
+   <h1>📚 BookTrack</h1>
+   <p>Seu espaço de leitura</p>
+   <button id="enterApp">Entrar</button>
+</div>
+
+
+<header class="header">
+   <h1>📚 BookTrack</h1>
+   <button class="btn-icon" onclick="toggleDarkMode()">🌙</button>
+</header>
+
+
+<nav class="filters">
+   <button onclick="setFilter('todos')">Todos</button>
+   <button onclick="setFilter('lido')">Lidos</button>
+   <button onclick="setFilter('lendo')">Lendo</button>
+   <button onclick="setFilter('quero')">Quero ler</button>
+</nav>
+
+
+<section class="stats">
+   <div>Total: <span id="total">0</span></div>
+   <div>Lidos: <span id="lidos">0</span></div>
+   <div>Lendo: <span id="lendo">0</span></div>
+   <div>Meta: <span id="metaProgress">0%</span></div>
+   <div>🔥 Streak: <span id="streak">0</span></div>
+</section>
+
+<section class="form">
+   <h2>Adicionar Livro</h2>
+
+
+   <input type="text" id="titulo" placeholder="Título">
+   <input type="text" id="autor" placeholder="Autor">
+   <textarea id="descricao" placeholder="Descrição"></textarea>
+
+
+   <select id="status" title="Status do livro">
+       <option value="quero">Quero ler</option>
+       <option value="lendo">Lendo</option>
+       <option value="lido">Lido</option>
+   </select>
+
+
+   <input type="number" id="meta" placeholder="Meta anual (ex: 12)">
+
+
+   <select id="nota" title="Nota do livro">
+       <option value="">Nota</option>
+       <option value="1">⭐</option>
+       <option value="2">⭐⭐</option>
+       <option value="3">⭐⭐⭐</option>
+       <option value="4">⭐⭐⭐⭐</option>
+       <option value="5">⭐⭐⭐⭐⭐</option>
+   </select>
+
+
+   <input type="file" id="pdfFile" accept="application/pdf" title="Selecione um arquivo PDF">
+
+
+   <button class="btn-primary" onclick="addBook()">Adicionar</button>
+</section>
+
+<section class="chart-section">
+   <canvas id="readingChart"></canvas>
+</section>
+
+<section id="books" class="books"></section>
+
+<div id="reader" class="reader">
+   <div class="reader-controls">
+       <button onclick="closeReader()">Fechar</button>
+       <button onclick="prevPage()">⬅️</button>
+       <button onclick="nextPage()">➡️</button>
+   </div>
+   <canvas id="pdfCanvas"></canvas>
+</div>
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
+
